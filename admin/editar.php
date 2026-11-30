@@ -101,7 +101,7 @@ include($raiz . "includes/encabezado.php");
     <div class="mensaje-error" role="alert"><?php echo htmlspecialchars($error, ENT_QUOTES, "UTF-8"); ?></div>
 <?php } ?>
 
-<form class="formulario formulario-habitacion" method="post" action="editar.php?id=<?php echo $idHabitacion; ?>" enctype="multipart/form-data" onsubmit="return validarDatosHabitacion();">
+<form class="formulario formulario-habitacion" method="post" action="editar.php?id=<?php echo $idHabitacion; ?>" enctype="multipart/form-data" onsubmit="return validarDatosHabitacion();" novalidate>
     <div class="campos">
     <div class="campo campo-completo">
     <label for="nombre">Nombre</label>

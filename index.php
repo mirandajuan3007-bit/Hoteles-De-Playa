@@ -29,7 +29,7 @@ include($raiz . "includes/encabezado.php");
 </section>
 
 <!-- Barra de busqueda rapida: manda los mismos datos que busqueda/index.php (CU-10) -->
-<form class="barra-reserva" method="get" action="<?php echo $raiz; ?>busqueda/index.php" onsubmit="return validarBusquedaInicio();">
+<form class="barra-reserva" method="get" action="<?php echo $raiz; ?>busqueda/index.php" onsubmit="return validarBusquedaInicio();" novalidate>
     <input type="hidden" name="buscar" value="1">
     <div class="campo">
         <label for="inicio-texto">¿Qué buscas?</label>

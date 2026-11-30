@@ -109,7 +109,7 @@ include($raiz . "includes/encabezado.php");
     <div class="mensaje-error" role="alert"><?php echo htmlspecialchars($error, ENT_QUOTES, "UTF-8"); ?></div>
 <?php } ?>
 
-<form class="formulario formulario-busqueda" method="get" action="index.php" onsubmit="return validarBusqueda();">
+<form class="formulario formulario-busqueda" method="get" action="index.php" onsubmit="return validarBusqueda();" novalidate>
     <input type="hidden" name="buscar" value="1">
 
     <div class="campos">
