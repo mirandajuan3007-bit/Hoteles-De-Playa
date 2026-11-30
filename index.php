@@ -29,7 +29,7 @@ include($raiz . "includes/encabezado.php");
 </section>
 
 <!-- Barra de busqueda rapida: manda los mismos datos que busqueda/index.php (CU-10) -->
-<form class="barra-reserva" method="get" action="<?php echo $raiz; ?>busqueda/index.php">
+<form class="barra-reserva" method="get" action="<?php echo $raiz; ?>busqueda/index.php" onsubmit="return validarBusquedaInicio();">
     <input type="hidden" name="buscar" value="1">
     <div class="campo">
         <label for="inicio-texto">¿Qué buscas?</label>
@@ -46,10 +46,34 @@ include($raiz . "includes/encabezado.php");
     </div>
     <div class="campo">
         <label for="inicio-precio">Precio máximo</label>
-        <input type="number" id="inicio-precio" name="precio_max" min="0" max="1000000" step="0.01" placeholder="Sin límite">
+        <input type="number" id="inicio-precio" name="precio_max" min="0" max="1000000" step="100" placeholder="Sin límite">
     </div>
     <button type="submit" class="boton">Buscar</button>
 </form>
+
+<!-- Validacion de la barra de busqueda (mismas reglas que busqueda/busqueda.js) -->
+<script src="<?php echo $raiz; ?>js/validaciones.js"></script>
+<script>
+function validarBusquedaInicio() {
+    var texto = document.getElementById("inicio-texto").value.trim();
+    var maximo = document.getElementById("inicio-precio").value.trim();
+
+    if (texto.length > 100) {
+        alert("El texto de búsqueda no puede pasar de 100 caracteres.");
+        return false;
+    }
+
+    // El precio admite centavos; numeroValido() solo acepta enteros.
+    if (!campoVacio(maximo)) {
+        if (!/^\d+(\.\d{1,2})?$/.test(maximo) || Number(maximo) > 1000000) {
+            alert("El precio máximo debe ser un número de hasta dos decimales entre 0 y 1000000.");
+            return false;
+        }
+    }
+
+    return true;
+}
+</script>
 
 <!-- Bienvenida: texto y foto en dos columnas -->
 <section class="bienvenida">

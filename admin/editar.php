@@ -123,7 +123,7 @@ include($raiz . "includes/encabezado.php");
 
     <div class="campo">
     <label for="precio">Precio por noche</label>
-    <input type="number" id="precio" name="precio" min="0" max="1000000" step="0.01" inputmode="decimal" required
+    <input type="number" id="precio" name="precio" min="0" max="1000000" step="100" inputmode="decimal" required
            value="<?php echo htmlspecialchars($precio, ENT_QUOTES, "UTF-8"); ?>">
     </div>
 
