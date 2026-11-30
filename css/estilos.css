@@ -1,23 +1,116 @@
+/* =========================================================
+   Hoteles de Playa - Estilos generales
+   Paleta inspirada en el mar y la arena.
+   ========================================================= */
+:root {
+    --mar: #0f3b4c;          /* azul profundo: textos fuertes, botones */
+    --mar-claro: #1f6b80;    /* hover y enlaces */
+    --turquesa: #e6f2f3;     /* fondos suaves */
+    --arena: #f7f3ee;        /* fondo de la pagina */
+    --arena-oscura: #ede5d9;
+    --acento: #c8865a;       /* terracota/dorado: etiquetas y detalles */
+    --texto: #1f2a30;
+    --texto-suave: #66767c;
+    --borde: #e3dcd2;
+    --blanco: #ffffff;
+    --error: #b4232c;
+    --exito: #23704a;
+    --radio: 14px;
+    --sombra: 0 10px 30px rgba(15, 59, 76, 0.08);
+    --sombra-fuerte: 0 18px 45px rgba(15, 59, 76, 0.18);
+    --fuente-titulos: "Playfair Display", Georgia, serif;
+    --fuente-texto: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
-    font-family: Arial, sans-serif;
-    background-color: #f4f8fb;
+    font-family: var(--fuente-texto);
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--texto);
+    background-color: var(--arena);
+    /* El pie siempre queda abajo aunque la pagina sea corta */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
 }
 
-/* Encabezado */
+h1, h2, h3, h4 {
+    font-family: var(--fuente-titulos);
+    color: var(--mar);
+    line-height: 1.25;
+    font-weight: 600;
+}
+
+h2 {
+    font-size: 32px;
+    margin: 10px 0 20px 0;
+}
+
+h3 {
+    font-size: 22px;
+}
+
+a {
+    color: var(--mar-claro);
+}
+
+img {
+    max-width: 100%;
+}
+
+/* ===== Encabezado y menu ===== */
 .encabezado {
-    background-color: #0077b6;
-    color: white;
-    padding: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 40px;
+    background-color: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid var(--borde);
+    backdrop-filter: blur(6px);
 }
 
-.encabezado h1 {
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.marca-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--mar);
+    color: var(--blanco);
+}
+
+.marca h1 {
     margin: 0;
+    font-size: 22px;
+    letter-spacing: 0.3px;
 }
 
-/* Menu */
-.menu {
-    background-color: #023e8a;
+.marca small {
+    display: block;
+    font-family: var(--fuente-texto);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--acento);
 }
 
 .menu ul {
@@ -26,187 +119,507 @@ body {
     padding: 0;
 }
 
+.menu > ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+}
+
 .menu > ul > li {
-    display: inline-block;
     position: relative;
 }
 
 .menu a {
     display: block;
-    padding: 12px 16px;
-    color: white;
+    padding: 9px 16px;
+    border-radius: 999px;
+    color: var(--texto);
+    font-weight: 500;
     text-decoration: none;
+    transition: background-color 0.2s, color 0.2s;
 }
 
 .menu a:hover {
-    background-color: #0096c7;
+    background-color: var(--turquesa);
+    color: var(--mar);
 }
 
-/* Submenu: se muestra al pasar el mouse */
+/* El carrito resalta como boton */
+.menu .menu-carrito {
+    background-color: var(--mar);
+    color: var(--blanco);
+}
+
+.menu .menu-carrito:hover {
+    background-color: var(--mar-claro);
+    color: var(--blanco);
+}
+
+/* Submenu: tarjeta flotante al pasar el mouse */
 .submenu {
     display: none;
     position: absolute;
-    min-width: 200px;
-    background-color: #023e8a;
+    right: 0;
+    top: 100%;
+    min-width: 220px;
+    padding: 8px !important;
+    background-color: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra-fuerte);
 }
 
-.menu li:hover .submenu {
+.menu > ul > li:first-child .submenu,
+.menu > ul > li:nth-child(2) .submenu {
+    right: auto;
+    left: 0;
+}
+
+.submenu a {
+    border-radius: 10px;
+}
+
+.menu li:hover .submenu,
+.menu li:focus-within .submenu {
     display: block;
 }
 
-/* Contenido */
+/* ===== Contenido ===== */
 .contenido {
-    max-width: 1000px;
-    margin: 20px auto;
-    padding: 20px;
-    background-color: white;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 40px 24px 60px 24px;
+    flex: 1;
+    width: 100%;
 }
 
-/* Pie de pagina */
+/* ===== Pie de pagina ===== */
 .pie {
-    background-color: #023e8a;
-    color: white;
-    text-align: center;
-    padding: 10px;
+    background-color: var(--mar);
+    color: rgba(255, 255, 255, 0.8);
+    padding: 50px 40px 24px 40px;
 }
 
-/* Formularios (los pueden usar todos los modulos) */
+.pie-columnas {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.pie h4 {
+    margin: 0 0 10px 0;
+    color: var(--blanco);
+    font-size: 22px;
+}
+
+.pie p {
+    margin: 4px 0;
+}
+
+.pie a {
+    display: block;
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    margin: 4px 0;
+}
+
+.pie a:hover {
+    color: var(--blanco);
+}
+
+.pie-titulo {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--acento);
+}
+
+.pie .pie-final {
+    max-width: 1180px;
+    margin: 30px auto 0 auto;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    font-size: 13px;
+    text-align: center;
+}
+
+/* ===== Formularios (los usan todos los modulos) ===== */
 .formulario {
-    max-width: 400px;
+    max-width: 520px;
+    padding: 32px;
+    background-color: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 20px;
+    box-shadow: var(--sombra);
 }
 
 .formulario label {
     display: block;
-    margin-top: 12px;
-    font-weight: bold;
-}
-
-.formulario input {
-    width: 100%;
-    padding: 8px;
-    margin-top: 4px;
-    border: 1px solid #90a4ae;
-    box-sizing: border-box;
-}
-
-.botones {
     margin-top: 16px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--texto-suave);
 }
 
-.boton {
-    display: inline-block;
-    padding: 8px 16px;
-    border: none;
-    background-color: #0077b6;
-    color: white;
-    font-size: 14px;
-    text-decoration: none;
+.formulario input,
+.formulario select,
+.formulario textarea {
+    width: 100%;
+    padding: 12px 14px;
+    margin-top: 6px;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--texto);
+    background-color: #fbfaf8;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+.formulario textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.formulario input:focus,
+.formulario select:focus,
+.formulario textarea:focus {
+    outline: none;
+    background-color: var(--blanco);
+    border-color: var(--mar-claro);
+    box-shadow: 0 0 0 4px rgba(31, 107, 128, 0.15);
+}
+
+.formulario input[type="checkbox"] {
+    width: auto;
+    margin: 0 6px 0 0;
+}
+
+/* Campo de archivos: zona punteada en vez del boton gris del navegador */
+.formulario input[type="file"] {
+    padding: 22px;
+    background-color: var(--turquesa);
+    border: 2px dashed #b7d3d8;
     cursor: pointer;
 }
 
+.formulario input[type="file"]::file-selector-button {
+    margin-right: 14px;
+    padding: 8px 18px;
+    font-family: inherit;
+    font-weight: 600;
+    color: var(--blanco);
+    background-color: var(--mar);
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+/* Agrupa etiqueta + campo cuando se acomodan en columnas */
+.campo label {
+    margin-top: 0;
+}
+
+.campos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 18px;
+    margin-top: 18px;
+}
+
+.campo-completo {
+    grid-column: 1 / -1;
+}
+
+.botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+/* ===== Botones ===== */
+.boton {
+    display: inline-block;
+    padding: 11px 24px;
+    border: 1px solid var(--mar);
+    border-radius: 999px;
+    background-color: var(--mar);
+    color: var(--blanco);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
 .boton:hover {
-    background-color: #0096c7;
+    background-color: var(--mar-claro);
+    border-color: var(--mar-claro);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(15, 59, 76, 0.25);
 }
 
 .boton-cancelar {
-    background-color: #78909c;
+    background-color: transparent;
+    color: var(--texto-suave);
+    border-color: var(--borde);
 }
 
 .boton-cancelar:hover {
-    background-color: #90a4ae;
+    background-color: var(--arena-oscura);
+    border-color: var(--arena-oscura);
+    color: var(--texto);
+    box-shadow: none;
 }
 
-/* Mensajes */
-.mensaje-error {
-    padding: 10px;
-    margin-bottom: 10px;
-    background-color: #fdecea;
-    color: #b71c1c;
-    border: 1px solid #f5c6cb;
+.boton-claro {
+    background-color: var(--blanco);
+    color: var(--mar);
+    border-color: var(--blanco);
 }
 
-.texto-error {
-    color: #b71c1c;
+.boton-claro:hover {
+    background-color: var(--turquesa);
+    border-color: var(--turquesa);
+}
+
+.boton-peligro {
+    background-color: var(--error);
+    border-color: var(--error);
+}
+
+.boton-peligro:hover {
+    background-color: #8f1a22;
+    border-color: #8f1a22;
+}
+
+.boton-chico {
+    padding: 7px 16px;
     font-size: 13px;
 }
 
-/* Tablas (carrito y reportes) */
+/* ===== Mensajes ===== */
+.mensaje-error,
+.mensaje-exito {
+    padding: 14px 18px;
+    margin-bottom: 16px;
+    border-radius: 12px;
+    border-left: 4px solid;
+}
+
+.mensaje-error {
+    background-color: #fdeeee;
+    color: var(--error);
+    border-color: var(--error);
+}
+
+.mensaje-exito {
+    background-color: #eaf6ef;
+    color: var(--exito);
+    border-color: var(--exito);
+}
+
+.texto-error {
+    color: var(--error);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* ===== Tablas (carrito, pago, administracion, busqueda) ===== */
 .tabla {
     width: 100%;
     margin-top: 16px;
-    border-collapse: collapse;
+    border-collapse: separate;
+    border-spacing: 0;
+    background-color: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    overflow: hidden;
+    box-shadow: var(--sombra);
 }
 
 .tabla th,
 .tabla td {
-    padding: 8px;
-    border: 1px solid #cfd8dc;
+    padding: 14px 16px;
     text-align: left;
+    border-bottom: 1px solid var(--borde);
+    vertical-align: middle;
+}
+
+.tabla tbody tr:last-child td {
+    border-bottom: none;
 }
 
 .tabla th {
-    background-color: #0077b6;
-    color: white;
+    background-color: var(--turquesa);
+    color: var(--mar);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+.tabla tbody tr:hover {
+    background-color: #fcfaf7;
 }
 
 .campo-cantidad {
-    width: 60px;
-    padding: 6px;
+    width: 70px;
+    padding: 8px;
+    margin-right: 6px;
+    font-family: inherit;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+}
+
+/* Etiqueta pequena (Todo incluido, Agotada, etc.) */
+.etiqueta {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background-color: var(--acento);
+    color: var(--blanco);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* Encabezado de pagina: titulo y boton en la misma linea */
+.titulo-pagina {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 10px;
+}
+
+.subtitulo {
+    margin-top: -12px;
+    color: var(--texto-suave);
 }
 
 /* ===== Pagina de inicio ===== */
 
-/* Portada: la foto ocupa todo el ancho del contenido y el texto va delante.
-   Los margenes negativos quitan el espacio blanco de .contenido. */
+/* Las secciones de ancho completo salen del contenedor central */
+.portada,
+.invitacion {
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+}
+
 .portada {
-    margin: -20px -20px 30px -20px;
-    min-height: 420px;
+    margin-top: -40px;
+    min-height: 600px;
     display: flex;
-    align-items: flex-end;
-    /* El degradado oscuro ayuda a leer el texto blanco sobre la foto */
-    background-image: linear-gradient(to top, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.1)), url("../imagenes/inicio/playa-dos.jpg");
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px max(24px, calc(50vw - 590px)) 120px max(24px, calc(50vw - 590px));
+    background-image: linear-gradient(100deg, rgba(10, 35, 45, 0.75) 0%, rgba(10, 35, 45, 0.35) 55%, rgba(10, 35, 45, 0.1) 100%), url("../imagenes/inicio/playa-dos.jpg");
     background-size: cover;
     background-position: center;
 }
 
-/* Si arriba hay un mensaje (por ejemplo "Acceso no autorizado"), no se enciman */
 .mensaje-error + .portada {
     margin-top: 0;
 }
 
 .portada-texto {
-    padding: 30px;
-    color: white;
-    max-width: 550px;
+    color: var(--blanco);
+    max-width: 600px;
 }
 
 .portada-texto h2 {
-    margin: 10px 0;
-    font-size: 36px;
+    margin: 16px 0;
+    font-size: 58px;
+    line-height: 1.1;
+    color: var(--blanco);
 }
 
 .portada-texto p {
     font-size: 18px;
-    margin-bottom: 20px;
+    margin-bottom: 28px;
+    color: rgba(255, 255, 255, 0.9);
 }
 
-.etiqueta {
-    display: inline-block;
-    padding: 4px 10px;
-    background-color: #f4a261;
-    color: white;
-    font-size: 13px;
-    font-weight: bold;
+.portada-texto .boton {
+    margin: 0 8px 8px 0;
+    padding: 14px 30px;
+}
+
+.portada-texto .boton-claro {
+    background-color: transparent;
+    color: var(--blanco);
+    border-color: rgba(255, 255, 255, 0.7);
+}
+
+.portada-texto .boton-claro:hover {
+    background-color: var(--blanco);
+    color: var(--mar);
+}
+
+/* Barra de busqueda flotante, como en los sitios de hoteles */
+.barra-reserva {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 2fr 1.3fr 1.3fr auto;
+    align-items: end;
+    gap: 0;
+    max-width: 1000px;
+    margin: -70px auto 70px auto;
+    padding: 14px;
+    background-color: var(--blanco);
+    border-radius: 20px;
+    box-shadow: var(--sombra-fuerte);
+}
+
+.barra-reserva .campo {
+    padding: 8px 18px;
+    border-right: 1px solid var(--borde);
+}
+
+.barra-reserva .campo:last-of-type {
+    border-right: none;
+}
+
+.barra-reserva label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
     text-transform: uppercase;
+    color: var(--acento);
 }
 
-.boton-claro {
-    background-color: white;
-    color: #0077b6;
+.barra-reserva input,
+.barra-reserva select {
+    width: 100%;
+    padding: 4px 0;
+    font-family: inherit;
+    font-size: 16px;
+    color: var(--texto);
+    background: transparent;
+    border: none;
+    outline: none;
 }
 
-.boton-claro:hover {
-    background-color: #e3f2fd;
+.barra-reserva .boton {
+    height: 100%;
+    min-height: 56px;
+    padding: 0 34px;
+    border-radius: 14px;
 }
 
 /* Bienvenida: texto a la izquierda y foto a la derecha */
@@ -214,86 +627,149 @@ body {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 30px;
-    margin-bottom: 30px;
+    gap: 60px;
+    margin-bottom: 80px;
 }
 
 .bienvenida-texto {
     flex: 1;
-    min-width: 260px;
+    min-width: 280px;
 }
 
 .bienvenida-texto h2 {
-    color: #023e8a;
+    font-size: 40px;
+}
+
+.bienvenida-texto p {
+    color: var(--texto-suave);
+    font-size: 16px;
 }
 
 .bienvenida img {
-    width: 420px;
+    width: 480px;
     max-width: 100%;
-    border-radius: 8px;
+    border-radius: 24px;
+    box-shadow: 24px 24px 0 var(--arena-oscura);
+}
+
+.seccion-titulo {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.seccion-titulo h2 {
+    margin-top: 8px;
 }
 
 /* Servicios: tres tarjetas en fila */
 .servicios {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-    margin-bottom: 30px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+    margin-bottom: 80px;
 }
 
 .servicio {
-    flex: 1;
-    min-width: 200px;
-    padding: 20px;
-    background-color: #e3f2fd;
-    border-top: 4px solid #0077b6;
+    padding: 32px 28px;
+    background-color: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 20px;
+    box-shadow: var(--sombra);
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.servicio:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--sombra-fuerte);
+}
+
+.servicio-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    margin-bottom: 16px;
+    border-radius: 16px;
+    background-color: var(--turquesa);
+    color: var(--mar);
 }
 
 .servicio h3 {
-    margin-top: 0;
-    color: #023e8a;
+    margin: 0 0 8px 0;
+}
+
+.servicio p {
+    margin: 0;
+    color: var(--texto-suave);
 }
 
 /* Invitacion final con la foto del atardecer de fondo */
 .invitacion {
-    margin: 0 -20px -20px -20px;
-    padding: 50px 20px;
+    margin-bottom: -60px;
+    padding: 100px 24px;
     text-align: center;
-    color: white;
-    background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)), url("../imagenes/inicio/playa-uno.webp");
+    color: var(--blanco);
+    background-image: linear-gradient(rgba(10, 35, 45, 0.45), rgba(10, 35, 45, 0.45)), url("../imagenes/inicio/playa-uno.webp");
     background-size: cover;
     background-position: center;
 }
 
 .invitacion h2 {
     margin-top: 0;
-    font-size: 30px;
+    font-size: 44px;
+    color: var(--blanco);
+}
+
+.invitacion p {
+    font-size: 18px;
+    margin-bottom: 28px;
 }
 
 /* ===== Iniciar sesion y registro: formulario y foto lado a lado ===== */
 .acceso {
     display: flex;
-    gap: 30px;
-    align-items: stretch;
+    max-width: 1000px;
+    margin: 0 auto;
+    background-color: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: var(--sombra-fuerte);
 }
 
 .acceso-formulario {
+    flex: 1;
+    padding: 50px 48px;
+}
+
+.acceso-formulario h2 {
+    margin-top: 0;
+}
+
+/* Dentro de la tarjeta de acceso el formulario no lleva otra tarjeta */
+.acceso .formulario {
+    max-width: none;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+}
+
+.acceso .formulario .boton[type="submit"] {
     flex: 1;
 }
 
 .acceso-foto {
     flex: 1;
-    min-height: 380px;
+    min-height: 520px;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    padding: 25px;
-    color: white;
-    border-radius: 8px;
+    padding: 40px;
+    color: var(--blanco);
     background-size: cover;
     background-position: center;
-    /* Sombra interior oscura abajo para que se lea el texto */
-    box-shadow: inset 0 -120px 80px -40px rgba(0, 0, 0, 0.6);
+    box-shadow: inset 0 -220px 120px -60px rgba(10, 35, 45, 0.8);
 }
 
 .acceso-foto p {
@@ -301,21 +777,41 @@ body {
 }
 
 .acceso-frase {
-    font-size: 24px;
-    font-weight: bold;
+    font-family: var(--fuente-titulos);
+    font-size: 32px;
+    line-height: 1.2;
 }
 
-/* En pantallas chicas (celular) se oculta la foto para dejar solo el formulario */
-@media (max-width: 700px) {
+/* ===== Celulares ===== */
+@media (max-width: 800px) {
+    .encabezado {
+        position: static;
+        padding: 12px 16px;
+    }
+
+    .portada-texto h2 {
+        font-size: 40px;
+    }
+
+    .barra-reserva {
+        grid-template-columns: 1fr;
+        margin-top: -50px;
+    }
+
+    .barra-reserva .campo {
+        border-right: none;
+        border-bottom: 1px solid var(--borde);
+    }
+
+    .barra-reserva .boton {
+        margin-top: 10px;
+    }
+
     .acceso-foto {
         display: none;
     }
-}
 
-.mensaje-exito {
-    padding: 10px;
-    margin-bottom: 10px;
-    background-color: #e8f5e9;
-    color: #1b5e20;
-    border: 1px solid #a5d6a7;
+    .acceso-formulario {
+        padding: 32px 24px;
+    }
 }

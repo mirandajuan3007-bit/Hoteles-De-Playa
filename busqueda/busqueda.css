@@ -1,9 +1,41 @@
-/* Estilos de la busqueda (CU-10).*/
-.formulario-busqueda select {
-    width: 100%;
-    padding: 8px;
-    margin-top: 4px;
-    border: 1px solid #90a4ae;
-    box-sizing: border-box;
-    background-color: white;
+/* Estilos de la busqueda (CU-10).
+   El formulario se ve como una barra ancha con los filtros en columnas. */
+.formulario-busqueda {
+    max-width: none;
+    padding: 26px 30px;
+}
+
+.formulario-busqueda .campos {
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    margin-top: 0;
+}
+
+.formulario-busqueda .botones {
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+.resultados-titulo {
+    margin-top: 40px;
+    margin-bottom: 0;
+}
+
+.tabla-contenedor {
+    overflow-x: auto;
+}
+
+.tabla-contenedor .tabla td:nth-child(4) {
+    font-weight: 600;
+    color: var(--mar);
+    white-space: nowrap;
+}
+
+@media (max-width: 800px) {
+    .formulario-busqueda .campos {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .formulario-busqueda .campo-texto {
+        grid-column: 1 / -1;
+    }
 }

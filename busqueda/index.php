@@ -103,6 +103,7 @@ include($raiz . "includes/encabezado.php");
 <link rel="stylesheet" href="busqueda.css">
 
 <h2>Buscar habitaciones</h2>
+<p class="subtitulo">Filtra por nombre, categoría o precio y encuentra tu habitación ideal.</p>
 
 <?php if ($error != "") { ?>
     <div class="mensaje-error" role="alert"><?php echo htmlspecialchars($error, ENT_QUOTES, "UTF-8"); ?></div>
@@ -111,10 +112,14 @@ include($raiz . "includes/encabezado.php");
 <form class="formulario formulario-busqueda" method="get" action="index.php" onsubmit="return validarBusqueda();">
     <input type="hidden" name="buscar" value="1">
 
+    <div class="campos">
+    <div class="campo campo-texto">
     <label for="texto">Texto (nombre o descripción)</label>
-    <input type="text" id="texto" name="texto" maxlength="100"
+    <input type="text" id="texto" name="texto" maxlength="100" placeholder="Ej. balcón, jardín, suite"
            value="<?php echo htmlspecialchars($texto, ENT_QUOTES, "UTF-8"); ?>">
+    </div>
 
+    <div class="campo">
     <label for="categoria">Categoría</label>
     <select id="categoria" name="categoria">
         <option value="">Todas</option>
@@ -125,14 +130,20 @@ include($raiz . "includes/encabezado.php");
             </option>
         <?php } ?>
     </select>
+    </div>
 
+    <div class="campo">
     <label for="precio_min">Precio mínimo por noche</label>
-    <input type="number" id="precio_min" name="precio_min" min="0" max="1000000" step="0.01" inputmode="decimal"
+    <input type="number" id="precio_min" name="precio_min" min="0" max="1000000" step="100" inputmode="decimal"
            value="<?php echo htmlspecialchars($precioMin, ENT_QUOTES, "UTF-8"); ?>">
+    </div>
 
+    <div class="campo">
     <label for="precio_max">Precio máximo por noche</label>
-    <input type="number" id="precio_max" name="precio_max" min="0" max="1000000" step="0.01" inputmode="decimal"
+    <input type="number" id="precio_max" name="precio_max" min="0" max="1000000" step="100" inputmode="decimal"
            value="<?php echo htmlspecialchars($precioMax, ENT_QUOTES, "UTF-8"); ?>">
+    </div>
+    </div>
 
     <div class="botones">
         <button type="submit" class="boton">Buscar</button>
@@ -141,7 +152,7 @@ include($raiz . "includes/encabezado.php");
 </form>
 
 <?php if ($buscado && $error == "") { ?>
-    <h3>Resultados</h3>
+    <h3 class="resultados-titulo">Resultados</h3>
 
     <?php if (count($resultados) == 0) { ?>
         <p>No se encontraron habitaciones con esos criterios.</p>
@@ -149,6 +160,7 @@ include($raiz . "includes/encabezado.php");
         <p>Se encontraron <?php echo count($resultados); ?> habitación(es).</p>
 
         <!-- Tabla tipo reporte con los datos de cada habitacion -->
+        <div class="tabla-contenedor">
         <table class="tabla">
             <thead>
                 <tr>
@@ -175,12 +187,13 @@ include($raiz . "includes/encabezado.php");
                             <?php } ?>
                         </td>
                         <td>
-                            <a href="<?php echo $raiz; ?>catalogo/index.php?categoria=<?php echo urlencode($hab["categoria"]); ?>">Ver en catálogo</a>
+                            <a href="<?php echo $raiz; ?>catalogo/index.php?categoria=<?php echo urlencode($hab["categoria"]); ?>" class="boton boton-chico">Ver en catálogo</a>
                         </td>
                     </tr>
                 <?php } ?>
             </tbody>
         </table>
+        </div>
     <?php } ?>
 <?php } ?>
 
