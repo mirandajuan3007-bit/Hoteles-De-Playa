@@ -1,41 +1,61 @@
 /* Estilos del catalogo (CU-08 y CU-09).
-   Estan en esta carpeta para no modificar css/estilos.css, que es un archivo
-   compartido (solo se cambia por Pull Request). Usan los mismos colores. */
+   Usan las variables de color de css/estilos.css. */
 
 .aviso-visitante {
-    padding: 10px;
-    background-color: #e3f2fd;
-    border-left: 4px solid #0077b6;
+    padding: 14px 18px;
+    background-color: var(--turquesa);
+    border-radius: 12px;
+    border-left: 4px solid var(--mar-claro);
 }
 
 .categoria {
-    margin-bottom: 30px;
+    margin: 40px 0 50px 0;
 }
 
 .categoria h3 {
-    color: #023e8a;
-    border-bottom: 2px solid #0077b6;
-    padding-bottom: 6px;
+    margin-bottom: 4px;
+    font-size: 28px;
+}
+
+.categoria > p {
+    margin-top: 0;
+    color: var(--texto-suave);
 }
 
 /* Tarjetas en cuadricula: se acomodan solas segun el ancho de la pantalla */
 .tarjetas {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 28px;
+    margin-top: 20px;
 }
 
 .tarjeta {
-    padding: 12px;
-    background-color: white;
-    border: 1px solid #cfd8dc;
-    border-top: 4px solid #0077b6;
+    display: flex;
+    flex-direction: column;
+    padding: 0 0 22px 0;
+    background-color: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--sombra);
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--sombra-fuerte);
+}
+
+.tarjeta > *:not(img):not(.sin-imagen) {
+    margin-left: 22px;
+    margin-right: 22px;
 }
 
 .tarjeta img,
 .sin-imagen {
     width: 100%;
-    height: 170px;
+    height: 220px;
     object-fit: cover;
     display: block;
 }
@@ -44,22 +64,45 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: #eceff1;
-    color: #78909c;
+    background-color: var(--arena-oscura);
+    color: var(--texto-suave);
 }
 
 .tarjeta h4 {
-    margin: 12px 0 6px 0;
-    color: #023e8a;
+    margin-top: 18px;
+    margin-bottom: 6px;
+    font-size: 21px;
+}
+
+.tarjeta p {
+    margin-top: 0;
+    margin-bottom: 6px;
+    color: var(--texto-suave);
 }
 
 .tarjeta .precio {
-    font-weight: bold;
-    color: #0077b6;
+    font-family: var(--fuente-titulos);
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--mar);
 }
 
-.tarjeta-botones .boton {
-    margin: 4px 4px 0 0;
+.tarjeta-botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 12px;
+}
+
+.tarjeta-botones .boton:first-child {
+    background-color: transparent;
+    color: var(--mar);
+}
+
+.tarjeta-botones .boton:first-child:hover {
+    background-color: var(--turquesa);
+    box-shadow: none;
 }
 
 /* ===== Ventana emergente (CU-09) ===== */
@@ -69,29 +112,58 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0, 0.6);
+    background-color: rgba(10, 35, 45, 0.6);
+    backdrop-filter: blur(3px);
     align-items: center;
     justify-content: center;
     z-index: 100;
 }
 
 .ventana-caja {
-    width: 420px;
-    max-width: 90%;
+    display: flex;
+    flex-direction: column;
+    width: 480px;
+    max-width: 92%;
     max-height: 90%;
     overflow-y: auto;
-    padding: 20px;
-    background-color: white;
-    border-radius: 8px;
+    padding: 0 28px 28px 28px;
+    background-color: var(--blanco);
+    border-radius: 22px;
+    box-shadow: var(--sombra-fuerte);
 }
 
 .ventana-caja h3 {
-    margin-top: 0;
-    color: #023e8a;
+    order: 2;
+    margin: 22px 0 6px 0;
+    font-size: 26px;
 }
 
 .ventana-caja img {
-    width: 100%;
-    max-height: 250px;
+    order: 1;
+    width: calc(100% + 56px);
+    max-width: none;
+    margin: 0 -28px;
+    height: 260px;
     object-fit: cover;
+}
+
+.ventana-caja p,
+.ventana-caja .boton {
+    order: 3;
+}
+
+.ventana-caja p {
+    margin: 6px 0;
+    color: var(--texto-suave);
+}
+
+.ventana-caja strong {
+    font-family: var(--fuente-titulos);
+    font-size: 20px;
+    color: var(--mar);
+}
+
+.ventana-caja .boton {
+    align-self: flex-start;
+    margin-top: 14px;
 }

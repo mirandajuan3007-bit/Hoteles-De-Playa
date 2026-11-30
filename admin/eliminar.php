@@ -57,6 +57,7 @@ include($raiz . "includes/encabezado.php");
 ?>
 
 <link rel="stylesheet" href="admin.css">
+<div class="admin-eliminar">
 <h2>Eliminar habitación</h2>
 <?php if ($error !== "") { ?>
     <div class="mensaje-error" role="alert"><?php echo htmlspecialchars($error, ENT_QUOTES, "UTF-8"); ?></div>
@@ -64,9 +65,12 @@ include($raiz . "includes/encabezado.php");
 <p>¿Quieres eliminar la habitación “<?php echo htmlspecialchars($nombre, ENT_QUOTES, "UTF-8"); ?>”?</p>
 <form method="post" action="eliminar.php" onsubmit="return confirmarEliminacion();">
     <input type="hidden" name="id" value="<?php echo $idHabitacion; ?>">
-    <button type="submit" class="boton boton-cancelar">Eliminar</button>
-    <a href="index.php" class="boton">Cancelar</a>
+    <div class="botones">
+    <button type="submit" class="boton boton-peligro">Eliminar</button>
+    <a href="index.php" class="boton boton-cancelar">Cancelar</a>
+    </div>
 </form>
+</div>
 <script src="<?php echo $raiz; ?>js/validaciones.js"></script>
 <script src="admin.js"></script>
 <?php include($raiz . "includes/pie.php"); ?>

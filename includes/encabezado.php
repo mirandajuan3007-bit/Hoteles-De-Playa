@@ -45,13 +45,24 @@ if ($conexionMenu) {
     <!-- En celulares usa el ancho real de la pantalla -->
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?php echo $titulo; ?> - Hoteles de Playa</title>
+    <!-- Tipografias: Playfair Display (titulos) e Inter (texto) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
     <link rel="stylesheet" href="<?php echo $raiz; ?>css/estilos.css">
 </head>
 <body>
 
 <header class="encabezado">
-    <h1>Hoteles de Playa</h1>
-</header>
+    <a href="<?php echo $raiz; ?>index.php" class="marca">
+        <span class="marca-icono" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 16c2 0 2-1.5 4-1.5S8 16 10 16s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><path d="M2 20c2 0 2-1.5 4-1.5S8 20 10 20s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><circle cx="12" cy="8" r="3.5"/></svg>
+        </span>
+        <div>
+            <h1>Hoteles de Playa</h1>
+            <small>Frente al mar</small>
+        </div>
+    </a>
 
 <nav class="menu">
     <ul>
@@ -80,7 +91,7 @@ if ($conexionMenu) {
         <?php } ?>
 
         <?php if ($rol == "huesped" || $rol == "admin") { ?>
-            <li><a href="<?php echo $raiz; ?>carrito/index.php">Mi carrito (<span id="contador-carrito">0</span>)</a></li>
+            <li><a href="<?php echo $raiz; ?>carrito/index.php" class="menu-carrito">Mi carrito (<span id="contador-carrito">0</span>)</a></li>
         <?php } ?>
 
         <?php if ($rol == "") { ?>
@@ -101,6 +112,7 @@ if ($conexionMenu) {
         <?php } ?>
     </ul>
 </nav>
+</header>
 
 <script>
 // CU-11: muestra en el menu cuantas habitaciones hay en la cookie "carrito".

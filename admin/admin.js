@@ -27,6 +27,12 @@ function validarDatosHabitacion() {
         alert("La disponibilidad debe ser un número entero entre 0 y 100000.");
         return false;
     }
+    // En Agregar la imagen es obligatoria (el campo tiene "required"); en Editar no.
+    var imagenes = document.getElementById("imagenes");
+    if (imagenes != null && imagenes.hasAttribute("required") && imagenes.files.length == 0) {
+        alert("Selecciona al menos una imagen para la habitación.");
+        return false;
+    }
     return confirmarAccion("¿Guardar los datos de la habitación?");
 }
 

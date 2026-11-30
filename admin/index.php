@@ -27,8 +27,13 @@ include($raiz . "includes/encabezado.php");
 
 <link rel="stylesheet" href="admin.css">
 
-<h2>Administrar habitaciones</h2>
-<p><a href="agregar.php" class="boton">Agregar habitación</a></p>
+<div class="titulo-pagina">
+    <div>
+        <h2>Administrar habitaciones</h2>
+        <p class="subtitulo">Agrega, edita o elimina las habitaciones del catálogo.</p>
+    </div>
+    <a href="agregar.php" class="boton">+ Agregar habitación</a>
+</div>
 
 <?php if (isset($_GET["agregada"])) { ?>
     <div class="mensaje-exito" role="status">La habitación se agregó correctamente.</div>
@@ -64,14 +69,14 @@ include($raiz . "includes/encabezado.php");
                                 Sin imagen
                             <?php } ?>
                         </td>
-                        <td><?php echo htmlspecialchars($habitacion["nombre"], ENT_QUOTES, "UTF-8"); ?></td>
-                        <td><?php echo htmlspecialchars($habitacion["categoria"], ENT_QUOTES, "UTF-8"); ?></td>
+                        <td class="admin-nombre"><?php echo htmlspecialchars($habitacion["nombre"], ENT_QUOTES, "UTF-8"); ?></td>
+                        <td><span class="admin-categoria"><?php echo htmlspecialchars($habitacion["categoria"], ENT_QUOTES, "UTF-8"); ?></span></td>
                         <td>$<?php echo number_format($habitacion["precio"], 2); ?></td>
                         <td><?php echo (int)$habitacion["disponibles"]; ?></td>
                         <td>
                             <div class="admin-acciones">
-                                <a href="editar.php?id=<?php echo (int)$habitacion["id"]; ?>" class="boton">Editar</a>
-                                <a href="eliminar.php?id=<?php echo (int)$habitacion["id"]; ?>" class="boton boton-cancelar">Eliminar</a>
+                                <a href="editar.php?id=<?php echo (int)$habitacion["id"]; ?>" class="boton boton-chico">Editar</a>
+                                <a href="eliminar.php?id=<?php echo (int)$habitacion["id"]; ?>" class="boton boton-chico boton-cancelar">Eliminar</a>
                             </div>
                         </td>
                     </tr>

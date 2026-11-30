@@ -1,0 +1,85 @@
+/* Estilos del carrito (CU-11 a CU-14).
+   Usan las variables de color de css/estilos.css. */
+
+/* Fechas en una sola barra horizontal */
+.formulario-fechas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 18px;
+    max-width: none;
+    padding: 24px 28px;
+}
+
+.formulario-fechas .campo {
+    flex: 1;
+    min-width: 180px;
+}
+
+.formulario-fechas label {
+    margin-top: 0;
+}
+
+.formulario-fechas .botones {
+    margin-top: 0;
+}
+
+.carrito-estancia {
+    display: inline-block;
+    padding: 10px 18px;
+    margin-top: 0;
+    background-color: var(--turquesa);
+    border-radius: 999px;
+    color: var(--mar);
+    font-weight: 500;
+}
+
+.tabla td [id^="sub-"],
+.tabla td[id^="sub-"] {
+    font-weight: 600;
+    color: var(--mar);
+}
+
+/* Total y boton de pagar en una tarjeta a la derecha */
+.carrito-total {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 24px;
+    margin-top: 24px;
+    padding: 22px 28px;
+    background-color: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 20px;
+    box-shadow: var(--sombra);
+}
+
+.carrito-total h3 {
+    margin: 0;
+    font-size: 28px;
+}
+
+.carrito-total form {
+    margin: 0;
+}
+
+.carrito-total .boton {
+    padding: 14px 40px;
+    font-size: 16px;
+}
+
+.carrito-vacio {
+    padding: 50px;
+    text-align: center;
+    background-color: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 20px;
+    box-shadow: var(--sombra);
+}
+
+.carrito-vacio p:first-child {
+    font-family: var(--fuente-titulos);
+    font-size: 24px;
+    color: var(--mar);
+}

@@ -115,7 +115,10 @@ mysqli_close($conexion);
 include($raiz . "includes/encabezado.php");
 ?>
 
+<link rel="stylesheet" href="carrito.css">
+
 <h2>Mi carrito</h2>
+<p class="subtitulo">Elige tus fechas para calcular el costo de tu estancia.</p>
 
 <script src="../js/validaciones.js"></script>
 <script src="carrito.js"></script>
@@ -201,17 +204,23 @@ function pedirQuitar(id) {
 <?php } ?>
 
 <?php if (count($habitaciones) === 0) { ?>
-    <p>Tu carrito está vacío.</p>
-    <p><a href="../index.php" class="boton">Volver al inicio</a></p>
+    <div class="carrito-vacio">
+        <p>Tu carrito está vacío.</p>
+        <p><a href="../index.php" class="boton">Volver al inicio</a></p>
+    </div>
 <?php } else { ?>
-    <form class="formulario" method="post" action="index.php" onsubmit="return validarFechas();">
+    <form class="formulario formulario-fechas" method="post" action="index.php" onsubmit="return validarFechas();">
+        <div class="campo">
         <label for="fecha_entrada">Fecha de entrada</label>
         <input type="date" id="fecha_entrada" name="fecha_entrada" required onchange="recalcularTotales()"
                value="<?php echo htmlspecialchars($fechaEntrada, ENT_QUOTES, "UTF-8"); ?>">
+        </div>
 
+        <div class="campo">
         <label for="fecha_salida">Fecha de salida</label>
         <input type="date" id="fecha_salida" name="fecha_salida" required onchange="recalcularTotales()"
                value="<?php echo htmlspecialchars($fechaSalida, ENT_QUOTES, "UTF-8"); ?>">
+        </div>
 
         <div class="botones">
             <button type="submit" class="boton">Calcular subtotales</button>
@@ -221,7 +230,7 @@ function pedirQuitar(id) {
 
     <?php if ($subtotalCalculado) { ?>
         <h3>Resumen de estancia</h3>
-        <p>
+        <p class="carrito-estancia">
             Entrada: <?php echo htmlspecialchars($fechaEntrada, ENT_QUOTES, "UTF-8"); ?>;
             salida: <?php echo htmlspecialchars($fechaSalida, ENT_QUOTES, "UTF-8"); ?>;
             noches: <?php echo $noches; ?>.
@@ -247,7 +256,7 @@ function pedirQuitar(id) {
                     <td>
                         <input type="number" class="campo-cantidad" id="cant-<?php echo (int)$habitacion["id"]; ?>" min="1" max="10" oninput="recalcularTotales()"
                                value="<?php echo (int)$habitacion["cantidad"]; ?>" aria-label="Cantidad">
-                        <button type="button" class="boton" onclick="actualizarCantidad(<?php echo (int)$habitacion["id"]; ?>, <?php echo (int)$habitacion["disponibles"]; ?>)">Actualizar</button>
+                        <button type="button" class="boton boton-chico" onclick="actualizarCantidad(<?php echo (int)$habitacion["id"]; ?>, <?php echo (int)$habitacion["disponibles"]; ?>)">Actualizar</button>
                         <?php if ($habitacion["cantidad"] > $habitacion["disponibles"]) { ?>
                             <br><span class="texto-error">Solo hay <?php echo (int)$habitacion["disponibles"]; ?> disponibles.</span>
                         <?php } ?>
@@ -261,13 +270,14 @@ function pedirQuitar(id) {
                         <?php } ?>
                     </td>
                     <td>
-                        <button type="button" class="boton boton-cancelar" onclick="pedirQuitar(<?php echo (int)$habitacion["id"]; ?>)">Quitar</button>
+                        <button type="button" class="boton boton-chico boton-cancelar" onclick="pedirQuitar(<?php echo (int)$habitacion["id"]; ?>)">Quitar</button>
                     </td>
                 </tr>
             <?php } ?>
         </tbody>
     </table>
 
+    <div class="carrito-total">
     <h3>Total: $<span id="total"><?php echo number_format($total, 2); ?></span></h3>
     <?php if ($subtotalCalculado) { ?>
         <form method="post" action="../pago/index.php" onsubmit="return prepararPago();">
@@ -276,6 +286,7 @@ function pedirQuitar(id) {
             <button type="submit" class="boton">Pagar</button>
         </form>
     <?php } ?>
+    </div>
 <?php } ?>
 
 <?php include($raiz . "includes/pie.php"); ?>
