@@ -20,9 +20,9 @@ CREATE TABLE usuarios (
   usuario VARCHAR(50) NOT NULL,
   contrasena VARCHAR(255) NOT NULL,
   rol VARCHAR(20) NOT NULL,
-  PRIMARY KEY (usuario_id),
-  UNIQUE KEY (correo),
-  UNIQUE KEY (usuario)
+  PRIMARY KEY (usuario_id)
+  
+   
 );
 
 -- La columna categoria guarda el nombre que aparece en la tabla categorías.
