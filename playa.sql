@@ -20,9 +20,9 @@ CREATE TABLE usuarios (
   usuario VARCHAR(50) NOT NULL,
   contrasena VARCHAR(255) NOT NULL,
   rol VARCHAR(20) NOT NULL,
-  PRIMARY KEY (usuario_id),
-  UNIQUE KEY (correo),
-  UNIQUE KEY (usuario)
+  PRIMARY KEY (usuario_id)
+  
+   
 );
 
 -- La columna categoria guarda el nombre que aparece en la tabla categorías.
@@ -91,11 +91,32 @@ INSERT INTO habitaciones (nombre, categoria, descripcion, precio, disponibles) V
   ('Habitación deluxe con balcón', 'Deluxe', 'Habitación con balcón y vista parcial al mar.', 1850.00, 5),
   ('Suite familiar', 'Suite', 'Habitación para una familia de hasta cuatro personas.', 2600.00, 3);
 
+-- Nueve habitaciones nuevas de ejemplo: tres por cada categoría.
+INSERT INTO habitaciones (nombre, categoria, descripcion, precio, disponibles) VALUES
+  ('Estándar cama King', 'Estándar', 'Habitación sencilla con cama amplia y zona de descanso.', 1350.00, 6),
+  ('Estándar dos camas', 'Estándar', 'Habitación para dos huéspedes con camas individuales.', 1450.00, 5),
+  ('Estándar con sillón', 'Estándar', 'Habitación con cama matrimonial, sillón y lámparas de lectura.', 1550.00, 4),
+  ('Deluxe vista al jardín', 'Deluxe', 'Habitación amplia con cama King y área para relajarse.', 1950.00, 4),
+  ('Deluxe con terraza', 'Deluxe', 'Habitación tipo resort con cama amplia y zona de estar.', 2100.00, 3),
+  ('Deluxe doble', 'Deluxe', 'Habitación con dos camas y espacio para descansar.', 2250.00, 3),
+  ('Suite familiar con jardín', 'Suite', 'Suite con cama King, sala de estar y vista al jardín tropical.', 2800.00, 3),
+  ('Suite familiar junto a la laguna', 'Suite', 'Suite con sala y terraza privada junto a la laguna.', 3100.00, 2),
+  ('Suite panorámica', 'Suite', 'Suite amplia con cama King y ventanal panorámico.', 3300.00, 2);
+
 -- Rutas de ejemplo. Las imágenes están en imagenes/habitaciones/.
 INSERT INTO imagenes (id_habitacion, ruta) VALUES
   (1, 'imagenes/habitaciones/estandar.jpg'),
   (2, 'imagenes/habitaciones/deluxe.jpg'),
-  (3, 'imagenes/habitaciones/suite.jpg');
+  (3, 'imagenes/habitaciones/suite.jpg'),
+  (4, 'imagenes/habitaciones/estandar_cama_king.jpg'),
+  (5, 'imagenes/habitaciones/estandar_dos_camas.jpg'),
+  (6, 'imagenes/habitaciones/estandar_hotel_bartis.jpg'),
+  (7, 'imagenes/habitaciones/deluxe_resort.jpg'),
+  (8, 'imagenes/habitaciones/deluxe_palm_garden.jpg'),
+  (9, 'imagenes/habitaciones/deluxe_doble.jpg'),
+  (10, 'imagenes/habitaciones/suite_jardin.jpg'),
+  (11, 'imagenes/habitaciones/suite_laguna.jpg'),
+  (12, 'imagenes/habitaciones/suite_panoramica.jpg');
 
 -- Cuenta de administrador de prueba: usuario admin, contraseña admin123.
 -- Cuenta de huésped de prueba: usuario huesped_prueba, contraseña huesped123.
