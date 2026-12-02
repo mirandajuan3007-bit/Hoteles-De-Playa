@@ -49,7 +49,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         exit;
     }
 
-    $error = "No se pudo eliminar. La habitación puede estar asociada a una reservación.";
+    $error = "No se pudo eliminar la habitación. Inténtalo de nuevo.";
 }
 
 mysqli_close($conexion);

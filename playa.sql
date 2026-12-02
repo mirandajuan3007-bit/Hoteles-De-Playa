@@ -74,8 +74,9 @@ CREATE TABLE detalle_reservacion (
   PRIMARY KEY (id_detalle),
   FOREIGN KEY (id_reservacion) REFERENCES reservaciones (id_reservacion)
     ON DELETE CASCADE,
+  -- Si el administrador elimina una habitación, también se borra de las reservaciones.
   FOREIGN KEY (id_habitacion) REFERENCES habitaciones (id)
-    ON DELETE RESTRICT
+    ON DELETE CASCADE
 );
 
 -- Categorías de ejemplo.

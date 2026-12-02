@@ -37,5 +37,5 @@ function validarDatosHabitacion() {
 }
 
 function confirmarEliminacion() {
-    return confirmarAccion("¿Eliminar esta habitación del catálogo?");
+    return confirmarAccion("¿Seguro que deseas eliminar esta habitación? Si tiene reservaciones de huéspedes, también se quitará de ellas. Esta acción no se puede deshacer.");
 }
