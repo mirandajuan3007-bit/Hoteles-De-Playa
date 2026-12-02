@@ -76,7 +76,11 @@ include($raiz . "includes/encabezado.php");
                         <td>
                             <div class="admin-acciones">
                                 <a href="editar.php?id=<?php echo (int)$habitacion["id"]; ?>" class="boton boton-chico">Editar</a>
-                                <a href="eliminar.php?id=<?php echo (int)$habitacion["id"]; ?>" class="boton boton-chico boton-cancelar">Eliminar</a>
+                                <!-- Elimina directo desde la lista; antes se pide confirmar con JavaScript. -->
+                                <form method="post" action="eliminar.php" onsubmit="return confirmarEliminacion();">
+                                    <input type="hidden" name="id" value="<?php echo (int)$habitacion["id"]; ?>">
+                                    <button type="submit" class="boton boton-chico boton-cancelar">Eliminar</button>
+                                </form>
                             </div>
                         </td>
                     </tr>
