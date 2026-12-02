@@ -209,7 +209,7 @@ function pedirQuitar(id) {
         <p><a href="../index.php" class="boton">Volver al inicio</a></p>
     </div>
 <?php } else { ?>
-    <form class="formulario formulario-fechas" method="post" action="index.php" onsubmit="return validarFechas();">
+    <div class="formulario formulario-fechas">
         <div class="campo">
         <label for="fecha_entrada">Fecha de entrada</label>
         <input type="date" id="fecha_entrada" name="fecha_entrada" required onchange="recalcularTotales()"
@@ -223,19 +223,12 @@ function pedirQuitar(id) {
         </div>
 
         <div class="botones">
-            <button type="submit" class="boton">Calcular subtotales</button>
             <a href="../index.php" class="boton boton-cancelar">Cancelar</a>
         </div>
-    </form>
+    </div>
 
-    <?php if ($subtotalCalculado) { ?>
-        <h3>Resumen de estancia</h3>
-        <p class="carrito-estancia">
-            Entrada: <?php echo htmlspecialchars($fechaEntrada, ENT_QUOTES, "UTF-8"); ?>;
-            salida: <?php echo htmlspecialchars($fechaSalida, ENT_QUOTES, "UTF-8"); ?>;
-            noches: <?php echo $noches; ?>.
-        </p>
-    <?php } ?>
+    <h3>Resumen de estancia</h3>
+    <p class="carrito-estancia" id="resumen"></p>
 
     <table class="tabla">
         <thead>
@@ -243,7 +236,7 @@ function pedirQuitar(id) {
                 <th>Habitación</th>
                 <th>Precio por noche</th>
                 <th>Cantidad</th>
-                <?php if ($subtotalCalculado) { ?><th>Noches</th><?php } ?>
+                <th>Noches</th>
                 <th>Subtotal</th>
                 <th>Acciones</th>
             </tr>
@@ -261,7 +254,7 @@ function pedirQuitar(id) {
                             <br><span class="texto-error">Solo hay <?php echo (int)$habitacion["disponibles"]; ?> disponibles.</span>
                         <?php } ?>
                     </td>
-                    <?php if ($subtotalCalculado) { ?><td id="noches-<?php echo (int)$habitacion["id"]; ?>"><?php echo $noches; ?></td><?php } ?>
+                    <td id="noches-<?php echo (int)$habitacion["id"]; ?>">0</td>
                     <td id="sub-<?php echo (int)$habitacion["id"]; ?>">
                         <?php if ($subtotalCalculado) { ?>
                             $<?php echo number_format($habitacion["subtotal"], 2); ?>
@@ -279,13 +272,11 @@ function pedirQuitar(id) {
 
     <div class="carrito-total">
     <h3>Total: $<span id="total"><?php echo number_format($total, 2); ?></span></h3>
-    <?php if ($subtotalCalculado) { ?>
-        <form method="post" action="../pago/index.php" onsubmit="return prepararPago();">
-            <input type="hidden" id="pago_entrada" name="fecha_entrada" value="<?php echo htmlspecialchars($fechaEntrada, ENT_QUOTES, "UTF-8"); ?>">
-            <input type="hidden" id="pago_salida" name="fecha_salida" value="<?php echo htmlspecialchars($fechaSalida, ENT_QUOTES, "UTF-8"); ?>">
-            <button type="submit" class="boton">Pagar</button>
-        </form>
-    <?php } ?>
+    <form id="form-pago" method="post" action="../pago/index.php" onsubmit="return prepararPago();" style="display: none;">
+        <input type="hidden" id="pago_entrada" name="fecha_entrada" value="">
+        <input type="hidden" id="pago_salida" name="fecha_salida" value="">
+        <button type="submit" class="boton">Pagar</button>
+    </form>
     </div>
 <?php } ?>
 
