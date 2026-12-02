@@ -87,6 +87,9 @@ function quitarDelCarrito(id) {
 
 // Cuenta las noches entre las fechas del formulario. Devuelve 0 si no son válidas.
 function calcularNoches() {
+    if (document.getElementById("fecha_entrada") == null) {
+        return 0;
+    }
     var entrada = document.getElementById("fecha_entrada").value;
     var salida = document.getElementById("fecha_salida").value;
     if (entrada == "" || salida == "") {
@@ -113,6 +116,9 @@ function contarFilas() {
 
 // Recalcula subtotales y total (CU-14) con la cantidad escrita en cada fila.
 function recalcularTotales() {
+    if (document.getElementById("fecha_entrada") == null) {
+        return;
+    }
     var noches = calcularNoches();
     var total = 0;
     var filas = document.getElementsByTagName("tr");
@@ -142,7 +148,26 @@ function recalcularTotales() {
         }
     }
     document.getElementById("total").innerHTML = formatoPesos(total);
+    actualizarResumen(noches);
 }
+
+// Muestra el resumen y el botón Pagar solo cuando las fechas son válidas.
+function actualizarResumen(noches) {
+    var resumen = document.getElementById("resumen");
+    var formPago = document.getElementById("form-pago");
+    if (noches > 0) {
+        resumen.innerHTML = "Entrada: " + document.getElementById("fecha_entrada").value + "; salida: " + document.getElementById("fecha_salida").value + "; noches: " + noches + ".";
+        formPago.style.display = "block";
+    } else {
+        resumen.innerHTML = "Elige una fecha de entrada y una de salida posteriores.";
+        formPago.style.display = "none";
+    }
+}
+
+// Al cargar la página, calcula todo con las fechas que ya estén escritas.
+document.addEventListener("DOMContentLoaded", function () {
+    recalcularTotales();
+});
 
 // Da formato con coma de miles y dos decimales, igual que number_format() de PHP: 10,000.00
 function formatoPesos(numero) {
